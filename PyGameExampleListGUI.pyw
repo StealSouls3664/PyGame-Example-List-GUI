@@ -6,6 +6,18 @@ one a Play button. Uses only tkinter (bundled with Python) plus pygame.
 
 Run:  python pygame_example_launcher.py
 """
+#--EXENOCRASH--
+import sys, os, runpy
+
+if getattr(sys, "frozen", False) and len(sys.argv) > 1 and sys.argv[1].lower().endswith(".py"):
+    script = sys.argv[1]
+    os.chdir(os.path.dirname(script))      # examples load data relative to their folder
+    sys.argv = [script] + sys.argv[2:]
+    runpy.run_path(script, run_name="__main__")
+    sys.exit(0)
+#--EXENOCRASH END--
+
+
 
 import os
 import subprocess
